@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Politique de confidentialité de Run Map</title>
+  <link rel="icon" href="icon.png">
+  <style>
+:root { --brand: #166444; --ink: #132c20; --muted: #5b6b62; --line: #dfe6e1; --bg: #f6f8f6; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 17px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+main { max-width: 760px; margin: 0 auto; padding: 32px 20px 64px; }
+header { display: flex; align-items: center; gap: 14px; margin-bottom: 8px; }
+header img { width: 56px; height: 56px; border-radius: 14px; }
+header a { color: inherit; text-decoration: none; font-weight: 700; font-size: 22px; }
+nav { margin-left: auto; font-size: 15px; }
+nav a { color: var(--brand); }
+h1 { font-size: 32px; line-height: 1.2; margin: 28px 0 4px; }
+h2 { font-size: 21px; margin: 32px 0 6px; }
+.updated { color: var(--muted); margin: 0 0 20px; }
+.summary { background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 6px 22px; }
+table { width: 100%; border-collapse: collapse; font-size: 15px; background: #fff; border-radius: 12px; overflow: hidden; }
+th, td { text-align: left; vertical-align: top; padding: 10px 12px; border-bottom: 1px solid var(--line); }
+th { background: #eaf1ec; }
+a { color: var(--brand); }
+code { font-size: 14px; }
+footer { margin-top: 48px; color: var(--muted); font-size: 14px; }
+@media (max-width: 560px) { table, thead, tbody, tr, th, td { display: block; } thead { display: none; }
+  td { border: 0; padding: 4px 12px; } tr { border-bottom: 1px solid var(--line); padding: 8px 0; } td:first-child { font-weight: 700; } }
+  </style>
+</head>
+<body>
+<main>
+  <header><img src="icon.png" alt=""><a href="./">Run Map</a><nav><a href="privacy.html">English</a></nav></header>
+  <h1>Politique de confidentialité</h1>
+  <p class="updated">Dernière mise à jour : 13 décembre 2026</p>
+  <p>Run Map est une application gratuite créée par Jonathan Fitch, développeur indépendant en France. Elle comprend deux parties : une application pour téléphone, et un champ de données pour montres Garmin qui affiche une carte et votre parcours pendant une sortie. Cette page explique ce que deviennent vos informations quand vous les utilisez.</p>
+  <div class="summary">
+    <h2>En bref</h2>
+    <ul>
+      <li>Il n’y a ni compte ni connexion.</li>
+      <li>Le développeur ne reçoit aucune de vos données : Run Map n’a pas de serveur à lui, pas de statistiques d’utilisation, pas de publicité et pas de rapports de plantage.</li>
+      <li>Vos parcours et vos réglages restent sur votre téléphone et votre montre.</li>
+      <li>Pour afficher les cartes, tracer les chemins, rechercher des lieux et obtenir les altitudes, le téléphone contacte les services extérieurs listés ci-dessous. Ils reçoivent la zone ou les points concernés, et votre adresse IP.</li>
+    </ul>
+  </div>
+
+  <h2>Ce qui reste sur votre téléphone</h2>
+  <p>Les parcours que vous préparez ou importez (fichiers GPX), le parcours en préparation, vos réglages (unités, allure, options de carte) et un cache de données de carte. Ils ne sont pas envoyés au développeur et ne sont pas inclus dans les sauvegardes Android. Supprimer un parcours l’efface ; désinstaller l’application efface tout.</p>
+  <p>Le champ de la montre garde le parcours en cours, ses réglages et les carrés de carte récents sur la montre. Il ne communique qu’avec l’application Run Map de votre téléphone, via Garmin Connect.</p>
+
+  <h2>Localisation</h2>
+  <p>L’application utilise votre position seulement quand vous touchez « Aller à ma position » dans la préparation de parcours, pour centrer la carte sur vous. Elle ne demande pas la localisation en arrière-plan et n’enregistre pas vos déplacements.</p>
+  <p>Pendant une sortie, la montre utilise son propre GPS pour afficher votre position. Elle demande au téléphone la carte autour de vous ; le téléphone télécharge alors cette partie de la carte auprès d’OpenFreeMap. Le service de carte voit donc quelle zone est demandée, comme pour toute application de carte, avec votre adresse IP mais pas votre nom.</p>
+
+  <h2>Services extérieurs</h2>
+  <p>Ces services sont gérés par d’autres, selon leur propre politique de confidentialité. Aucune de ces requêtes ne contient votre nom ni un compte ; les requêtes de l’application elle-même l’identifient comme « RunMap » avec sa version.</p>
+  <table>
+    <thead><tr><th>Service</th><th>Utilisé pour</th><th>Ce qu’il reçoit</th></tr></thead>
+    <tbody>
+      <tr><td>OpenFreeMap<br><code>tiles.openfreemap.org</code></td><td>Cartes sur le téléphone, et carrés de carte envoyés à la montre</td><td>Les parties de la carte nécessaires (la zone), votre adresse IP</td></tr>
+      <tr><td>Mapterhorn<br><code>tiles.mapterhorn.com</code></td><td>Ombrage du relief et altitudes (profil de dénivelé)</td><td>Les parties du relief nécessaires (la zone), votre adresse IP</td></tr>
+      <tr><td>Calcul d’itinéraire FOSSGIS<br><code>routing.openstreetmap.de</code></td><td>Chemins des lignes en mode À pied</td><td>Les points de la ligne que vous tracez, votre adresse IP</td></tr>
+      <tr><td>BRouter<br><code>brouter.de</code></td><td>Chemins des lignes en mode Randonnée</td><td>Les points de la ligne que vous tracez, votre adresse IP. Ce service enregistre les requêtes</td></tr>
+      <tr><td>Nominatim (OpenStreetMap Foundation)<br><code>nominatim.openstreetmap.org</code></td><td>Recherche d’un lieu</td><td>Le texte recherché, votre adresse IP</td></tr>
+      <tr><td>Overpass API<br><code>overpass-api.de</code>, <code>overpass.private.coffee</code></td><td>Données de rues le long d’un parcours, quand les carrés de carte ne suffisent pas, pour calculer les indications de direction</td><td>La zone autour du parcours, votre adresse IP</td></tr>
+      <tr><td>Garmin Connect (Garmin)</td><td>Envoi des parcours, réglages et carrés de carte à votre montre, par Bluetooth</td><td>Les données de parcours et de carte envoyées à la montre. La politique de confidentialité de Garmin s’applique</td></tr>
+    </tbody>
+  </table>
+  <p>Un lien de l’onglet Montre peut ouvrir <a href="https://dontkillmyapp.com/">dontkillmyapp.com</a> dans votre navigateur, seulement si vous le touchez.</p>
+
+  <h2>Autorisations</h2>
+  <ul>
+    <li><b>Localisation</b> : « Aller à ma position » dans la préparation de parcours (seulement quand vous le touchez).</li>
+    <li><b>Notifications</b> : l’avis affiché pendant que l’application envoie des cartes à la montre, avec un bouton Arrêter.</li>
+    <li><b>Fonctionnement en arrière-plan</b> (service de premier plan, appareil connecté) : continue d’envoyer les carrés de carte à la montre quand le téléphone est dans votre poche.</li>
+    <li><b>Exemption d’optimisation de la batterie</b> (facultative, à choisir dans la liste de configuration) : empêche l’économie de batterie de fermer l’application pendant les longues sorties.</li>
+  </ul>
+
+  <h2>Enfants</h2>
+  <p>Run Map ne s’adresse pas aux enfants de moins de 13 ans.</p>
+
+  <h2>Vos droits</h2>
+  <p>Le RGPD vous permet de demander quelles données sont détenues sur vous, et de les faire corriger ou effacer. Le développeur de Run Map ne détient aucune donnée sur vous : il n’y a donc rien à envoyer ni à effacer ; pour ce qu’ont reçu les services extérieurs, contactez-les directement. Vous pouvez aussi adresser une réclamation à la CNIL (<a href="https://www.cnil.fr/">cnil.fr</a>).</p>
+
+  <h2>Modifications</h2>
+  <p>Si cette politique change, la nouvelle version sera publiée sur cette page avec une nouvelle date. Si Run Map ajoute un jour des comptes, de la publicité ou toute autre collecte de données, cette page le dira avant que cela arrive.</p>
+
+  <h2>Contact</h2>
+  <p>Jonathan Fitch, France. E-mail : <a href="mailto:app.runmap@gmail.com">app.runmap@gmail.com</a></p>
+  <footer>Run Map · <a href="privacy.html">English version</a></footer>
+</main>
+</body>
+</html>
